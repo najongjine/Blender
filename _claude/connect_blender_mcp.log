@@ -1,0 +1,10 @@
+run 2026-12-05T10:27:39
+uvx found: C:\Users\FORYOUCOM\AppData\Local\Programs\Python\Python310\Scripts\uvx.exe
+config exists: C:\Users\FORYOUCOM\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\claude_desktop_config.json
+  servers before: [blender]
+  servers after:  [blender]
+  OK written
+SKIP, folder does not exist: C:\Users\FORYOUCOM\AppData\Roaming\Claude
+claude desktop processes found: 6
+claude restarted: Claude_pzs8sxrjxfjjc!Claude
+done

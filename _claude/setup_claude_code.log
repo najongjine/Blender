@@ -1,0 +1,34 @@
+run 2026-12-05T11:16:27
+claude before: 
+--- install via claude.ai/install.ps1
+  Setting up Claude Code...
+  
+  Checking installation…
+  Installing Claude Code native build latest…
+  Setting up launcher and shell integration…
+  √ Claude Code successfully installed!
+  
+    Version: 2.1.337
+  
+    Location: C:\Users\FORYOUCOM\.local\bin\claude.exe
+  
+  
+    Next: Run claude to get started
+  
+  ✅ Installation complete!
+  
+claude after: c:\users\foryoucom\.local\bin\claude.exe
+git present
+uvx: C:\Users\FORYOUCOM\AppData\Local\Microsoft\WinGet\Links\uvx.exe
+--- claude --version
+  2.1.337 (Claude Code)
+--- remove old blender entry
+  No MCP server named "blender" in user scope
+--- mcp add
+  Added stdio MCP server blender with command: C:\Users\FORYOUCOM\AppData\Local\Microsoft\WinGet\Links\uvx.exe mcp-for-blender to user config
+  File modified: C:\Users\FORYOUCOM\.claude.json
+--- mcp list
+  Checking MCP server health…
+  
+  blender: C:\Users\FORYOUCOM\AppData\Local\Microsoft\WinGet\Links\uvx.exe mcp-for-blender - - Not checked (folder not trusted; run `claude` here)
+done

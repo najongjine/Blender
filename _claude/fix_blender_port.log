@@ -1,0 +1,30 @@
+run 2026-12-05T10:33:45
+--- who holds 9876
+no TCP connection/listener on 9876
+--- excluded port ranges (tcp)
+  
+  Protocol tcp Port Exclusion Ranges
+  
+  Start Port    End Port      
+  ----------    --------      
+        9742        9841      
+        9842        9941      
+        9942       10041      
+       13508       13508      
+       27339       27339      
+       29999       29999      
+       50000       50059     *
+  
+  * - Administered port exclusions.
+  
+--- bind test 9876: Exception calling "Start" with "0" argument(s): "An attempt was made to access a socket in a way forbidden by its access permissions"
+bind test 9877: Exception calling "Start" with "0" argument(s): "An attempt was made to access a socket in a way forbidden by its access permissions"
+bind test 9878: Exception calling "Start" with "0" argument(s): "An attempt was made to access a socket in a way forbidden by its access permissions"
+bind test 9879: Exception calling "Start" with "0" argument(s): "An attempt was made to access a socket in a way forbidden by its access permissions"
+bind test 19876: Exception calling "Start" with "0" argument(s): "Only one usage of each socket address (protocol/network address/port) is normally permitted"
+bind test 29876: OK
+CHOSEN PORT: 29876
+config updated: BLENDER_PORT=29876  command=C:\Users\FORYOUCOM\AppData\Local\Programs\Python\Python310\Scripts\uvx.exe
+claude desktop processes found: 7
+claude restarted: Claude_pzs8sxrjxfjjc!Claude
+done

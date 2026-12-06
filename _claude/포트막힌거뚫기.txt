@@ -1,0 +1,3 @@
+net stop winnat
+netsh int ipv4 add excludedportrange protocol=tcp startport=9876 numberofports=1
+net start winnat
