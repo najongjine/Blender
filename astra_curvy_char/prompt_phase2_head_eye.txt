@@ -1,0 +1,77 @@
+Phase 1 (`Body`) passed initial audit and is now loaded in the Art Director's live Blender scene! (We will do a joint whole-character fine-sculpt polish pass in Phase 3 once `Head` and `Eyeball` are assembled with `Body`.)
+
+### YOUR PHASE 2 TASK: BUILD A-GRADE SUBCULTURE ANIME `Head` AND `Eyeball` MESHES (SEPARATE OBJECTS, 100% PURE QUADS)
+
+Carefully inspect the attached `head.png` (high-res orthographic Front, Side, Back bare head turnaround) and `완성본.png` (showing full head-to-body appeal), plus `E:\Blender\astra_curvy_char\ART_DIRECTION_SPEC.md` Section 4 and your `shared_spec.py` neck seam interface (`NECK_VERTS = 64`, `get_neck_seam_ring()`, `get_neck_support_ring(+0.008)`).
+
+Implement inside `E:\Blender\astra_curvy_char\`:
+1. `head_builder.py` exposing `build_head(collection=None) -> bpy.types.Object` returning object `"Head"` (and optional hidden `"Head.ControlCage"` backup).
+2. `eyeball_builder.py` exposing `build_eyeball(collection=None) -> bpy.types.Object` returning object `"Eyeball"` (containing both `+X` Left and `-X` Right pure-quad eyeballs).
+3. `character_builder.py` exposing `build_all(collection=None) -> dict` building `"Body"`, `"Head"`, and `"Eyeball"` as three separate objects in one scene.
+4. `test_head_eye_headless.py` running in background Blender (`blender.exe --background --factory-startup`) to verify `"Body"`, `"Head"`, and `"Eyeball"` together and render multi-angle inspection sheets (`renders/Astra_Head_Phase2.png`, `renders/Head_Quad_Flow.png`, `renders/Astra_FullChar_Phase2.png`).
+
+---
+
+### CRITICAL TOPOLOGICAL & AESTHETIC REQUIREMENTS FOR `Head` AND `Eyeball`
+
+#### A. 100% Pure Square Quads (`0 tris, 0 ngons`, `0 non-manifold`, `0 self-intersections`)
+- **`Head`**:
+  - `tris == 0`, `ngons == 0`, `non_manifold == 0`, `loose_verts == 0`, `inverted_normals == 0`, `folded_quads == 0`, exact X-mirror symmetry.
+  - Do NOT use a UV-sphere with pinched crown/chin poles! Build a **true facial-cranial pure-quad topology** (quad-cube dome cranium smoothly flowing into concentric **orbicularis oculi** eye-socket quad loops, concentric **orbicularis oris** mouth/muzzle quad loops, cheek-to-chin jawline quad loop, 3D pure-quad ear branch, and 64-vertex cylindrical upper neck).
+  - Boundary loops on `Head`:
+    * Option 1 (Preferred, cleanest): Close the deep rear wall of each eye socket behind the eyeball AND close the inner mouth seam/pocket with pure quads so `Head` has **ONLY 1 boundary loop** — the 64-vertex bottom neck seam!
+    * Option 2: 1 bottom neck seam loop + 2 deep inner eye-socket rim loops hidden completely behind `Eyeball` (`boundary_loops == 3`). Either way, ZERO gaps may ever be visible between `Head`'s eyelids and `Eyeball`!
+  - **Exact Neck Seam Continuity with `Body`**:
+    * `Head`'s bottom 64-vertex neck rim MUST match `shared_spec.get_neck_seam_ring()` to `< 1e-6 m` (`0.000 mm` gap to `Body`!), and use `get_neck_support_ring(+0.008)` / smooth tangent alignment so when `Head` and `Body` sit together as separate objects, the neck transition looks completely seamless from every angle!
+  - Run surface-tangent-projected quad relaxation + corner angle optimization (`quality.py`) while protecting sharp/delicate anime landmarks (eyelid lash rims, upper-eyelid fold, nose tip/bridge, lip parting line, mouth corners, jawline, ear helix/concha, and pinned neck seam) so quads are crisp, even **square topology**!
+
+- **`Eyeball`**:
+  - Single mesh object `"Eyeball"` containing symmetric `+X` and `-X` eyeballs (`components == 2`, `boundary_loops == 0` watertight, `tris == 0`, `ngons == 0`, `non_manifold == 0`).
+  - **NO triangle fans at the pupil or back pole!** Cap both the anterior pupil center and posterior pole of each eyeball with a clean **`4x4` or `2x2` pure-quad grid patch** surrounded by concentric quad rings for Pupil -> Iris -> Sclera!
+  - Assign 3 clean `Principled BSDF` materials (look up node by `n.type == "BSDF_PRINCIPLED"`, never localized name!):
+    1. `Eyeball_Sclera`: warm clean off-white `(0.96, 0.95, 0.97)`, roughness `0.14`
+    2. `Eyeball_Iris`: vibrant anime amethyst-violet matching `head.png` `(0.44, 0.20, 0.64)`, roughness `0.12`
+    3. `Eyeball_Pupil`: deep dark violet-black `(0.06, 0.02, 0.10)`, roughness `0.08`
+
+#### B. Subculture Anime Appeal — Exact Landmarks & Sculpting Nuances (from `head.png`)
+Avoid the #1 trap of procedural 3D heads (uncanny/realistic Western skull caves, heavy brow ridges, bulky fleshy nose, or duck lips)! Make her **genuinely cute, clean, appeal-maximized subculture anime** matching `head.png`:
+
+1. **Overall Head Scale & Cranium (`Z = 1.300 m` seam to `Z = 1.600 m` crown)**:
+   - Pixel calibration of `head.png`: `1 px ≈ 0.3953 mm` (`y=273` crown -> `Z = 1600.0 mm`, `y=975` chin bottom -> `Z = 1322.5 mm`).
+   - Cranium max width (excluding ears): **`229.7 mm`** (`X = ±114.85 mm` around `Z = 1486 mm`).
+   - Width including ears: **`248.6 mm`** (`X = ±124.3 mm` around `Z = 1410 mm`).
+   - Cranium max depth: **`246.7 mm`** (`Y_front = -118.0 mm` smooth anime forehead at `Z = 1477 mm`, `Y_back = +128.7 mm` round occiput at `Z = 1477 mm`).
+   - Smooth, rounded egg-dome cranium in Front, Side, Back, and Top views.
+
+2. **Large Expressive Anime Eye Sockets & 3D Eyelid Fit (`X = ±53.0 mm, Z = 1421.7 mm`)**:
+   - In `head.png`, the large sparkling anime eyes are the centerpiece of appeal!
+   - Palpebral aperture (open eye window between upper & lower eyelid rims):
+     * Inner canthus (tear-duct corner): `|X| ≈ 27.5 mm, Z ≈ 1414.5 mm, Y ≈ -102.5 mm`
+     * Center of opening: `|X| ≈ 53.0 mm, Z ≈ 1421.7 mm` (upper lid arch peak at `Z ≈ 1440.0 mm, Y ≈ -108.5 mm`; lower lid gentle curve bottom at `Z ≈ 1403.5 mm, Y ≈ -105.0 mm`)
+     * Outer canthus: `|X| ≈ 78.5 mm, Z ≈ 1422.5 mm, Y ≈ -89.5 mm` (gentle ~`18°` wrap around the anime face curvature — curved enough to look natural in 3/4 and side views, flat enough to show big clear irises in front view!).
+   - **Crisp 3D Eyelid Shelf & Upper Lid Fold**:
+     * Sculpt a clean `~2.0 mm` eyelid rim thickness where the inner eyelid margin hugs `Eyeball`'s anterior surface uniformly (`clearance <= 0.25 mm`, ZERO open gap, ZERO eyeball protruding through outer cheek/temple/brow!).
+     * Add a delicate upper eyelid crease/fold line (`supratarsal anime crease`) ~`4–5 mm` above the upper lash arch matching `head.png`.
+   - **Iris Scale on `Eyeball`**:
+     * Match `head.png`'s big anime iris (`visible iris width ~32.8 mm, height ~36.5 mm` centered at `|X| = 53.0 mm, Z = 1421.7 mm`) so the purple iris fills the vertical span between upper and lower eyelids naturally! Shape `Eyeball` as a clean rotational/ellipsoidal anime ocular body nestled entirely inside the head cavity so it NEVER pokes out of the cheek or temple!
+
+3. **Smooth Anime Brow, Cheek Ogee Curve & Cute Upturned Nose**:
+   - **Forehead-to-Glabella**: Smooth, gentle curve dipping softly to glabella (`Z = 1420 mm, Y = -106.0 mm`) — NO heavy masculine brow bone!
+   - **Cute Upturned Anime Nose**: Sweeps cleanly from glabella in a delicate concave curve to a crisp, narrow, cute anime nose tip at **`Z = 1384.0 mm, Y = -124.0 mm`** (very narrow delicate bridge & tip in front view, no bulbous wings!), then tucks smoothly back to upper philtrum (`Z = 1370 mm, Y = -113.0 mm`).
+   - **3/4 View Anime Cheek Ogee Curve**: Soft, youthful, plump convex lower cheek (`Z = 1360..1405 mm`) tapering gracefully into a smooth rounded-V chin tip at **`Z = 1322.5 mm, Y = -98.0 mm`**! Zero gauntness, zero flat polygonal planes!
+
+4. **Sweet Smiling Anime Mouth (`Z = 1358.0 mm, Y = -114.0 mm, |X| <= 19.5 mm`)**:
+   - Subtle closed-lip smile matching `head.png`: soft upper lip center at `Z = 1357.5 mm, Y = -114.5 mm`, lower lip pillow at `Z = 1351.0 mm, Y = -112.0 mm`, and cute slightly upturned mouth corners at `|X| = 19.5 mm, Z = 1360.5 mm, Y = -108.5 mm` tucked into tiny soft corner dimples, with a delicate clean lip-parting groove (closed pure-quad inner seam — NO thick duck lips!).
+
+5. **Crisp Jawline, Submental Shelf & 3D Pure-Quad Feminine Ears**:
+   - Clean mandibular line from chin (`Z = 1322.5 mm, Y = -98.0 mm`) up to soft feminine jaw angle (`Z = 1368 mm, |X| = 82 mm, Y = -22 mm`), with a distinct clean submental under-chin shelf (`Y = -98 mm -> -40 mm` around `Z = 1315..1322 mm`) meeting the slender upper neck (`width 74.3 mm` at `Z = 1310 mm` -> `78.0 mm` at `Z = 1300 mm` shared 64-vert seam).
+   - **3D Pure-Quad Ears** (`Z = 1388..1444 mm`, `|X| = 104..124.3 mm`, `Y = -5..+28 mm`): clean helix rim, concha bowl recess, tragus & soft earlobe matching `head.png` Front, Side, and Back views, 100% pure quads!
+
+---
+
+### VERIFICATION BEFORE FINISHING PHASE 2
+Run `test_head_eye_headless.py` via headless Blender 5.3.1 (`blender.exe --background --factory-startup`) and verify:
+- `Body`, `Head`, and `Eyeball` are 3 separate mesh objects, ALL with `tris == 0`, `ngons == 0`, `non_manifold == 0`, `loose_verts == 0`, `inverted_normals == 0`, `folded_quads == 0`, `self_intersections == 0`, exact X-symmetry.
+- `Head` <-> `Body` 64-vertex neck seam max coordinate gap `== 0.000000 m`.
+- `Eyeball` <-> `Head` clearance check: zero `Eyeball` vertices protrude outside the outer cheek/temple/forehead skin, and eyelid rim hugs `Eyeball` with `< 0.4 mm` gap along the palpebral opening.
+- Render high-res clay/material inspection sheets (`renders/Astra_Head_Phase2.png` with Front, 3/4, Side, Back close-ups of `Head`+`Eyeball`; `renders/Head_Quad_Flow.png` showing facial quad loops; and `renders/Astra_FullChar_Phase2.png` showing full `Body`+`Head`+`Eyeball` turnaround) and visually inspect your renders to make sure the anime face looks genuinely cute, clean, and A-grade!

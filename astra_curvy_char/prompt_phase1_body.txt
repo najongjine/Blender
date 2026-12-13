@@ -1,0 +1,50 @@
+You are Astra 6.3 Ultra, acting as Lead 3D Character Modeler under Art Direction.
+Read these files carefully first:
+1. `E:\Blender\GEMINI.md` (NON-NEGOTIABLE user sculpting rules for Curvy Voluptuous characters)
+2. `E:\Blender\astra_curvy_char\ART_DIRECTION_SPEC.md` (Full dimensional, anatomical, and topological spec)
+3. `E:\Blender\astra_curvy_char\reference_metrics.json` (Exact pixel-calibrated meter envelopes extracted from `body.png`)
+
+Also carefully inspect the attached orthographic reference images (`body.png` and `완성본.png`).
+
+### YOUR PHASE 1 TASK: BUILD A-GRADE PURE-QUAD `Body` MESH
+Implement a clean, modular, deterministic Blender 5.3 Python (`bpy` / `bmesh` / `mathutils`) codebase inside `E:\Blender\astra_curvy_char\`:
+
+1. `E:\Blender\astra_curvy_char\shared_spec.py`:
+   - Shared world constants and `get_neck_seam_ring(num_verts)` at `Z ≈ 1.300 m` (`rx = 0.0390 m`, `y_front = -0.0405 m`, `y_back = +0.0455 m`, gentle anatomical tilt) so `Body` and `Head` share an exact 1-to-1 vertex boundary seam (`0.0000 m` gap).
+   - `relax_quads_tangential(bm, iterations=..., factor=..., pinned_verts=...)`: Surface-preserving tangential Laplacian quad equalizer that slides vertices ONLY in their local tangent plane `(delta - (delta.dot(n))*n)` and re-symmetrizes across `X=0` (`|x| < 1e-5` locked to `x=0`, `+X` mirrored to `-X`), improving quad squareness (`square topology`) WITHOUT losing normal volume or flattening curves.
+   - `validate_mesh_topology(obj, expected_boundary_loops=1)`: Strict check asserting `0` triangles, `0` n-gons (`100% pure quads`), `0` non-manifold edges, `0` loose verts/edges, `0` inverted normals, exact X-symmetry, and quad aspect ratio stats.
+
+2. `E:\Blender\astra_curvy_char\body_builder.py`:
+   - Expose `build_body(collection=None) -> bpy.types.Object` returning object `"Body"`.
+   - **Architecture — True Anatomical Pure-Quad Control Cage + Catmull-Clark Subdivision + Precision Analytical/Profile Sculpting + Tangential Square-Quad Relaxation**:
+     - Do NOT build disconnected boolean blobs, do NOT leave triangles/n-gons anywhere (even finger tips and toe tips MUST use pure-quad caps, never triangle fans!), and do NOT make a stiff snowman/tube mesh.
+     - Build a unified, symmetric, manifold **100% pure-quad anatomical control cage** with proper anatomical edge loops:
+       * Torso & shoulder saddle branching cleanly into A-pose arms at the exact angle of `body.png` (shoulder `(±0.146, +0.005, 1.205)` -> elbow `(±0.248, +0.016, 0.968)` -> wrist `(±0.362, -0.010, 0.785)`).
+       * **5-finger feminine hands** (`Z = 0.785..0.695 m`, `X = ±0.362..±0.458 m`): shapely feminine palm + thumb + index, middle, ring, pinky fingers in a graceful relaxed A-pose spread matching `body.png`, 100% pure quads!
+       * **Concentric pure-quad breast teardrop loops** extruded cleanly from the pectoral quad region on each side of the sternum (`X = ±0.076 m, Z = 1.092 m`).
+       * **Pelvic & groin pure-quad saddle** branching cleanly into left and right legs at `Z_crotch = 0.700 m`, WITH **dedicated anatomical gluteal lobe & central cleft quad loops** on the posterior pelvis.
+       * **Legs tapering smoothly into dainty 5-toe feminine feet** resting flat on `Z = 0.000 m` (heel `Y = +0.052 m` to big toe `Y = -0.142 m`, length `0.194 m`, forefoot width `0.078 m`, arched instep, narrow feminine heel, and **5 distinct pure-quad sculpted feminine toes** matching `body.png` — zero clunky bigfoot!).
+     - Apply Catmull-Clark Subdivision so `"Body"` has **~10,000 to 18,000 pure quads** with smooth organic G2 topology.
+     - **Post-Subdivision High-Aesthetic Anatomical & Silhouette Sculpting Pass**:
+       * Match `reference_metrics.json` / `body.png` Front, Side, and Back proportions to millimeter precision while maximizing subculture feminine aesthetics:
+       * Delicate clavicles, suprasternal hollow, soft armpit fold, subtle dorsal spinal furrow.
+       * **Voluptuous Teardrop Breasts**: smooth natural upper slope, round full lower & lateral pole, soft natural cleavage valley (never hard spheres stuck on a flat board, never pointy cones!), soft inframammary crease (`Z ≈ 1.046 m`).
+       * **Cinched Hourglass Waist** (`Z = 0.985 m, X = ±0.106 m`) + soft feminine lower abdomen + delicate vertical navel recess (`Z = 0.925 m`).
+       * **Signature `GEMINI.md` Pelvis & Peach Glutes (CRITICAL)**:
+         - Dramatic hip flare out to `X = ±0.196 m` (`total width 0.392 m` at `Z = 0.715 m`), ZERO hip-dip, ZERO lateral groove/dent between outer glute and lateral hip (one seamless convex curve).
+         - **Smooth Sacral S-Curve**: continuous S-curve from lumbar (`Z = 1.00 m, Y = +0.066 m`) through sacrum (`Z = 0.90 m, Y = +0.093 m`) swelling smoothly to round glute apex (`Z = 0.758 m, Y = +0.148 m`). NO `ㄱ` shelf-butt, NO flat spot, NO pointy rocket/cannon peak — round and plump from Back, Side, Top, and Low Worm's-Eye angles!
+         - **Peach / Inverted-Heart / Bottom-heavy** rear silhouette: smoothly tapered upper glute along iliac slope, rich weighty plumpness in mid-lower cheeks (`Z = 0.686..0.795 m`).
+         - **Kissing Gluteal Cleft & Weighty Subgluteal Fold**: deep central cleft (`Z = 0.706..0.880 m`) where both inner cheeks roll inward and plumply kiss/nearly touch (`|X| ≈ 0.002..0.004 m`) without gaping apart, and lower cheeks drop slightly below the cleft endpoint (`Z_fold ≈ 0.686 m` around `X = ±0.075 m`) forming a soft, weighty subgluteal fold flowing into thick posterior thighs.
+       * **Thick Thighs (`X ∈ [0.011, 0.194]` at `Z = 0.670 m`) -> Soft Knees (`Z = 0.465 m`) -> Feminine Calves (`Z = 0.345 m`) -> Slim Ankles (`width 0.064 m` at `Z = 0.130 m`) -> Dainty 5-Toe Feet (`Z = 0.000 m`)**.
+       * Run tangential quad relaxation (protecting sharp anatomical creases like finger/toe webs, kissing gluteal cleft, inframammary fold, subgluteal fold, and pinning the exact neck seam ring `get_neck_seam_ring`) so the final mesh has **gorgeous, uniform square quad topology**.
+       * Assign a pleasant warm subculture anime skin `Principled BSDF` material (lookup shader node by `n.type == "BSDF_PRINCIPLED"`, never hardcoded localized name!).
+
+3. `E:\Blender\astra_curvy_char\test_body_headless.py`:
+   - Run headless verification yourself using:
+     `"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe" --background --factory-startup --python "E:\Blender\astra_curvy_char\test_body_headless.py"`
+   - Do NOT touch or connect to any live MCP server (`mcp_servers` are disabled for this CLI turn so you don't conflict with the Art Director's live Blender session). Use headless `blender.exe --background` only!
+   - Verify and print:
+     * Polygon count, `tris == 0`, `ngons == 0`, `non_manifold == 0`, `loose_verts == 0`, `boundary_loops == 1` (at neck `Z ≈ 1.300 m`).
+     * Exact measured widths/depths at key Z levels (neck, shoulders, bust apex, waist, hip max, glute apex, subgluteal fold, upper thigh, knee, calf, ankle, foot sole Z_min, hand span) vs `ART_DIRECTION_SPEC.md` targets.
+     * Quad aspect ratio metrics confirming clean square topology.
+   - Fix any topological defect, pinching, inverted normal, or proportion deviation before finishing!

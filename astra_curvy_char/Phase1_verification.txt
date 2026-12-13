@@ -1,0 +1,154 @@
+Phase 1 · Headless mesh audit
+
+Body.ControlCage {
+  "vertices": 4244,
+  "edges": 8470,
+  "polygons": 4227,
+  "euler": 1,
+  "quads": 4227,
+  "tris": 0,
+  "ngons": 0,
+  "loose_verts": 0,
+  "loose_edges": 0,
+  "boundary_edges": 32,
+  "non_manifold": 0,
+  "non_manifold_verts": 0,
+  "zero_area": 0,
+  "zero_length": 0,
+  "nonfinite": 0,
+  "components": 1,
+  "boundary_loops": 1,
+  "broken_boundary": 0,
+  "inverted_normals": 0,
+  "volume_m3": 0.04972533731160896,
+  "duplicate_verts": 0,
+  "asymmetric_verts": 0,
+  "asymmetric_faces": 0,
+  "aspect_mean": 1.589547137193415,
+  "aspect_median": 1.4149389710968732,
+  "aspect_p95": 2.60528571757787,
+  "aspect_p99": 3.566391243340983,
+  "aspect_max": 6.941376321734355,
+  "angle_error_p95_deg": 36.01089288024468,
+  "angle_error_max_deg": 80.3336593217117,
+  "folded_quads": 0,
+  "self_intersections": 0
+}
+Body {
+  "vertices": 16941,
+  "edges": 33848,
+  "polygons": 16908,
+  "euler": 1,
+  "quads": 16908,
+  "tris": 0,
+  "ngons": 0,
+  "loose_verts": 0,
+  "loose_edges": 0,
+  "boundary_edges": 64,
+  "non_manifold": 0,
+  "non_manifold_verts": 0,
+  "zero_area": 0,
+  "zero_length": 0,
+  "nonfinite": 0,
+  "components": 1,
+  "boundary_loops": 1,
+  "broken_boundary": 0,
+  "inverted_normals": 0,
+  "volume_m3": 0.051175218290104955,
+  "duplicate_verts": 0,
+  "asymmetric_verts": 0,
+  "asymmetric_faces": 0,
+  "aspect_mean": 1.3904644542856959,
+  "aspect_median": 1.3167001565709202,
+  "aspect_p95": 1.9774866539338838,
+  "aspect_p99": 2.3241161559512045,
+  "aspect_max": 2.75478486261166,
+  "angle_error_p95_deg": 21.267508882345464,
+  "angle_error_max_deg": 58.307900351800555,
+  "folded_quads": 0,
+  "self_intersections": 0
+}
+Neck interface 64 ordered points, max gap to shared ring 0.000000 m
+Distal branches on +1X  fingers=5 toes=5
+Distal branches on -1X  fingers=5 toes=5
+Shape and edge SHA256 93092e486c2613233df93f54200f0d6c4f439bc14dcc492712aec42386c5f822
+Millimetres. Neck follows the tilted seam. Width excludes arms from bust to hips.
+The final two columns are the raw side drawing, including overlapping limbs.
+Landmark               Z    Xmin    Xmax   width   Yfront   Yback   depth  raw Ymin   Ymax
+Neck seam         1300.0    0.00   39.00   78.00   -40.50   45.50   86.00
+Shoulders         1225.0    0.00  162.99  325.98   -62.93   77.55  140.48    -57.7   78.3
+Bust              1092.0    0.00  134.82  269.63  -148.00   88.53  236.53   -160.7  100.3
+Axilla            1080.0    0.00  133.31  266.62  -146.21   87.13  233.35   -160.7  103.0
+Chest fold        1046.0    0.00  119.36  238.72  -106.21   80.20  186.41   -145.6  107.1
+Lumbar            1000.0    0.00  107.68  215.37   -88.55   66.48  155.03   -141.5  114.0
+Waist              985.0    0.00  106.04  212.08   -87.25   66.10  153.35   -140.1  116.7
+Navel              925.0    0.00  129.26  258.52   -93.15   81.42  174.57   -136.0  116.7
+High hip           901.0    0.00  142.94  285.87   -98.33   92.59  190.92   -138.7  112.6
+Sacrum             900.0    0.00  143.49  286.97   -98.53   93.10  191.64   -138.7  112.6
+Upper glute        840.0    0.00  169.97  339.93  -107.24  125.04  232.29   -140.1  100.3
+Pelvis             835.0    0.00  171.78  343.55  -107.80  127.64  235.44   -140.1  100.3
+Lower hip          769.0    0.00  191.06  382.12  -117.36  147.48  264.84   -133.2  122.2
+Glute apex         758.0    0.00  192.98  385.97  -118.79  148.20  266.99   -134.6  122.2
+Widest hip         715.0    0.00  196.06  392.11  -130.01  138.24  268.24   -134.6  112.6
+Crotch             700.0    0.00  195.85  391.69  -131.93  128.18  260.10   -134.6  103.0
+Subgluteal fold    686.0    8.61  195.17  186.56  -132.98  111.24  244.22   -134.6   96.1
+Upper thigh        670.0   11.42  193.96  182.54  -133.01   91.56  224.58   -133.2   92.0
+Knee               465.0   38.04  148.98  110.94   -91.95   50.98  142.93    -92.0   52.2
+Calf               345.0   57.02  167.92  110.90   -63.47   83.57  147.04    -63.2   82.4
+Ankle 145          145.0   81.34  144.66   63.32   -41.41   53.69   95.10    -43.9   59.1
+Ankle 130          130.0   81.01  145.00   63.99   -42.79   51.08   93.87    -49.4   59.1
+Ankle 115          115.0   81.00  144.91   63.91   -42.87   48.48   91.35    -59.1   60.4
+Raster front |error| (mm) median, p95, peak [0.39360568 1.13277194 2.02593693]
+Constraint                       measured    target     delta (mm)
+Shoulders outer X                 162.988   163.000    -0.012
+Bust front Y                     -148.000  -148.000    -0.000
+Lumbar back Y                      66.478    66.000    +0.478
+Waist outer X                     106.038   106.000    +0.038
+Waist front Y                     -87.250   -87.000    -0.250
+Waist back Y                       66.101    66.000    +0.101
+High hip outer X                  142.936   143.000    -0.064
+Sacrum back Y                      93.102    93.000    +0.102
+Upper glute back Y                125.044   125.000    +0.044
+Pelvis outer X                    171.777   172.000    -0.223
+Lower hip outer X                 191.060   191.000    +0.060
+Glute apex back Y                 148.200   148.000    +0.200
+Widest hip outer X                196.056   196.000    +0.056
+Upper thigh inner X                11.421    11.000    +0.421
+Upper thigh outer X               193.957   194.000    -0.043
+Knee inner X                       38.043    38.000    +0.043
+Knee outer X                      148.983   149.000    -0.017
+Calf inner X                       57.017    57.000    +0.017
+Calf outer X                      167.918   168.000    -0.082
+Ankle 145 inner X                  81.340    81.000    +0.340
+Ankle 145 outer X                 144.664   145.000    -0.336
+Ankle 130 inner X                  81.012    81.000    +0.012
+Ankle 130 outer X                 144.998   145.000    -0.002
+Ankle 115 inner X                  81.000    81.000    +0.000
+Ankle 115 outer X                 144.908   145.000    -0.092
+Seam width                         78.000    78.000    +0.000
+Seam depth                         86.000    86.000    -0.000
+Shoulder width                    325.975   326.000    -0.025
+Bust X at front                    76.000    76.000    -0.000
+Bust apex Z                      1092.000  1092.000    +0.000
+Glute apex Z                      758.000   758.000    +0.000
+Sternum Y                         -97.947   -98.000    +0.053
+Waist width                       212.076   212.000    +0.076
+Hip width                         392.112   392.000    +0.112
+Crotch Z                          699.854   700.000    -0.146
+Navel Z                           925.000   925.000    +0.000
+Elbow center X                    248.428   248.000    +0.428
+Elbow center Y                     15.906    16.000    -0.094
+Elbow center Z                    967.940   968.000    -0.060
+Wrist center X                    361.913   362.000    -0.087
+Wrist center Y                     -9.996   -10.000    +0.004
+Wrist center Z                    785.062   785.000    +0.062
+Fingertip X                       458.035   458.000    +0.035
+Hand span                         916.070   916.000    +0.070
+Fingertip Z                       694.992   695.000    -0.008
+Plantar floor Z                     0.000     0.000    +0.000
+Heel Y                             52.001    52.000    +0.001
+Big toe Y                        -142.000  -142.000    -0.000
+Foot length                       194.001   194.000    +0.001
+Forefoot width                     78.017    78.000    +0.017
+PASS - topology, symmetry, seam, dimensions and intersection checks
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
