@@ -1,0 +1,5 @@
+https://github.com/cursor/plugins/tree/main/pstack/skills
+
+agy plugin install https://github.com/backnotprop/pstack
+
+-설치만 해두면 평소처럼 자연어로 말해도 Antigravity가 상황에 맞는 스킬을 알아서 판단해서 자동으로 불러옵니다.
